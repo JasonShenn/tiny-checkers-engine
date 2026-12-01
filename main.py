@@ -15,7 +15,7 @@ for s in range(32):
 MA=[8,9,12,18,24,30,36,42];KA=[0,3,6,9,6,3,0,0];CF=[0,2,4,6,6,4,2,0]
 def evl(bm,bk,wm,wk):
  e=m=c=0
- for b,v,g,k in((bm,100,1,0),(bk,130,1,1),(wm,100,-1,0),(wk,130,-1,1)):
+ for b,v,g,k in((bm,100,1,0),(bk,170,1,1),(wm,100,-1,0),(wk,170,-1,1)):
   P=KA if k else MA
   while b:
    x=b&-b;s=x.bit_length()-1;b^=x;r,f=RF[s];e+=g*(v+P[r if g>0 else 7-r]+CF[f]);m+=g*v;c+=1
@@ -55,22 +55,22 @@ def ap(bm,bk,wm,wk,sd,m,nc):
 TT={};KL=[0]*128;ND=[0];BD=16000
 class Ab(Exception):pass
 def sr(bm,bk,wm,wk,sd,d,a,be,nc,pl):
+ if nc>=40:return 0
+ k=bm|bk<<32|wm<<64|wk<<96|sd<<128|nc<<129;t=0
+ if d>0:
+  e=TT.get(k)
+  if e and e[0]>=d and(e[1]==0 or e[1]==1 and e[2]>=be or e[1]==2 and e[2]<=a):return e[2]
+  if e:t=e[3]
  ND[0]+=1
  if ND[0]&1023==0 and ND[0]>BD:raise Ab
- if nc>=40:return 0
  mv=gen(bm,bk,wm,wk,sd)
  if not mv:return -100000+pl
  if d<=0:
   v=evl(bm,bk,wm,wk);v=v if sd==0 else -v
   if v>=be or pl>48:return v
   if v>a:a=v
-  mv=[m for m in mv if m[1]]
+  mv=[m for m in mv if m[1] or m[2]]
   if not mv:return v
- k=bm|bk<<32|wm<<64|wk<<96|sd<<128|nc<<129;t=0
- if d>0:
-  e=TT.get(k)
-  if e and e[0]>=d and(e[1]==0 or e[1]==1 and e[2]>=be or e[1]==2 and e[2]<=a):return e[2]
-  if e:t=e[3]
  mv.sort(key=lambda m:(m==t)*9+(m==KL[pl])*4+m[1].bit_count()*2+m[2],reverse=True)
  bt=-1000000;bv=mv[0];ao=a
  for m in mv:
