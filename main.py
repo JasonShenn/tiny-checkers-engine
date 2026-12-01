@@ -99,7 +99,7 @@ def choose(pos,legal):
  mv.sort(key=lambda m:(m[1].bit_count(),m[2]),reverse=True)
  ND[0]=0;best=mv[0]
  try:
-  for d in range(1,11):
+  for d in range(1,13):
    sc=[0]*len(mv);a=-1000000
    for i,m in enumerate(mv):
     nb,nk,nw,nx,nn=ap(bm,bk,wm,wk,sd,m,nc)
