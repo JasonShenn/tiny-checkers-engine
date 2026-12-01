@@ -52,7 +52,7 @@ def ap(bm,bk,wm,wk,sd,m,nc):
  else:B[i+1]^=1<<s0;B[i+1]|=1<<s1
  j=2-i;B[j]&=~cp;B[j+1]&=~cp
  return B[0],B[1],B[2],B[3],0 if cp else nc+1
-TT={};KL=[0]*128;ND=[0];BD=8000
+TT={};KL=[0]*128;ND=[0];BD=16000
 class Ab(Exception):pass
 def sr(bm,bk,wm,wk,sd,d,a,be,nc,pl):
  ND[0]+=1
